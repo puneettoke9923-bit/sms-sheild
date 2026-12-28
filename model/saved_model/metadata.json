@@ -1,0 +1,95 @@
+{
+  "model_name": "SMS Shield Hybrid ML Classifier (TF-IDF + Logistic Regression)",
+  "trained_at": "2026-12-28T14:51:30.747578+00:00",
+  "dataset_source": "Public SMS Phishing Dataset for Machine Learning and Pattern Recognition (Mishra & Soni, Dataset_5971.csv \u2014 Mendeley Data DOI: 10.17632/f45bkkt8pr.1). Labels mapped: ham -> Legitimate, spam -> Spam, Smishing -> Phishing.",
+  "limitations": [
+    "Dataset originates from historical English SMS corpora and may not capture every regional or emerging scam phrasing.",
+    "Class imbalance exists (majority Legitimate messages); balanced class weights are applied during training.",
+    "Evaluated metrics reflect a held-out split of this public corpus, not guaranteed real-world detection accuracy.",
+    "TF-IDF bag-of-n-grams captures lexical patterns and relies on the rule engine + static URL analyzer for structural cues."
+  ],
+  "classes": [
+    "Legitimate",
+    "Phishing",
+    "Spam"
+  ],
+  "class_order": [
+    "Legitimate",
+    "Spam",
+    "Phishing"
+  ],
+  "dataset_stats": {
+    "raw_records": 5971,
+    "dropped_unmapped_labels": 0,
+    "duplicates_removed_pre_split": 240,
+    "usable_unique_records": 5729,
+    "class_distribution": {
+      "Legitimate": 4827,
+      "Spam": 431,
+      "Phishing": 471
+    }
+  },
+  "split": {
+    "train_samples": 4583,
+    "test_samples": 1146,
+    "test_size": 0.2,
+    "stratified": true,
+    "random_state": 42
+  },
+  "vocabulary_size": 11722,
+  "metrics": {
+    "accuracy": 0.9642,
+    "precision_macro": 0.881,
+    "recall_macro": 0.8624,
+    "f1_macro": 0.87,
+    "precision_weighted": 0.9633,
+    "recall_weighted": 0.9642,
+    "f1_weighted": 0.9634,
+    "cv_5fold_f1_macro_mean": 0.886,
+    "cv_5fold_f1_macro_std": 0.014,
+    "per_class": {
+      "Legitimate": {
+        "precision": 0.9887,
+        "recall": 0.9948,
+        "f1_score": 0.9917,
+        "support": 966
+      },
+      "Spam": {
+        "precision": 0.8243,
+        "recall": 0.7093,
+        "f1_score": 0.7625,
+        "support": 86
+      },
+      "Phishing": {
+        "precision": 0.83,
+        "recall": 0.883,
+        "f1_score": 0.8557,
+        "support": 94
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "Legitimate",
+        "Spam",
+        "Phishing"
+      ],
+      "matrix": [
+        [
+          961,
+          3,
+          2
+        ],
+        [
+          10,
+          61,
+          15
+        ],
+        [
+          1,
+          10,
+          83
+        ]
+      ]
+    }
+  }
+}
